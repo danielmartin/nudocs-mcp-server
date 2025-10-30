@@ -145,7 +145,7 @@ OpenAI Codex supports MCP servers through its CLI and IDE extension.
 The easiest way to add the Nudocs MCP server:
 
 ```bash
-codex mcp add nudocs -- npx -y @nutrient-sdk/nudocs-mcp-server
+codex mcp add nudocs --env NUDOCS_API_KEY=YOUR_KEY -- npx -y @nutrient-sdk/nudocs-mcp-server
 ```
 
 #### Manual Configuration
