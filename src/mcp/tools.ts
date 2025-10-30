@@ -49,8 +49,9 @@ export default function registerTools(server: McpServer) {
     }
   })
 
-  server.tool('download_document', `Download Nudocs document into a folder path. You can also choose the final file format among these supported types: ${supportedOutputMimeTypes}`, {
-    mimeType: z.enum(supportedOutputMimeTypes as [string, ...string[]]),
+  server.tool('download_document', `Download Nudocs document into a folder path.`, {
+    mimeType: z.enum(supportedOutputMimeTypes as [string, ...string[]])
+      .describe(`Supporting the following MIME types: ${supportedOutputMimeTypes.join(', ')}`),
     documentId: z.string(),
     folderPath: z.string(),
   }, {
@@ -152,8 +153,9 @@ export default function registerTools(server: McpServer) {
     .filter((ext): ext is string => ext !== null)
   const extensionPattern = new RegExp(`\\.(${supportedExtensions.join('|')})$`, 'i')
 
-  server.tool('upload_file', `Upload a file to Nudocs by specifying a file path. Supporting the following file types: ${supportedInputMimeTypes.join(', ')}.`, {
-    filePath: z.string().regex(extensionPattern, `File must have one of the following extensions: ${supportedExtensions.join(', ')}`),
+  server.tool('upload_file', 'Upload a file to Nudocs by specifying a file path.', {
+    filePath: z.string().describe(`File path to upload from. Supporting the following file types: ${supportedInputMimeTypes.join(', ')}`)
+      .regex(extensionPattern, `File must have one of the following extensions: ${supportedExtensions.join(', ')}`),
   }, {
     title: 'Upload File',
     readOnlyHint: false,
