@@ -1,6 +1,7 @@
 import fetch, {type RequestInit} from "node-fetch";
 import {getEnvironment, type ParsedEnvironment} from "../mcp/environment.js";
 import {DocumentEditRequestSchema, OperationTypeSchema, type DocumentEditRequest} from "./document_tool_contracts.js";
+import buildApiUrl from "./build_api_url.js";
 import {z} from "zod";
 
 type JsonResponseLike = {
@@ -72,7 +73,7 @@ export async function editDocumentWithDependencies(
   const fetchImpl = dependencies.fetchImpl ?? fetch;
   const parsedRequest = DocumentEditRequestSchema.parse(request);
 
-  const response = await fetchImpl(`${env.NUDOCS_SERVER_URL}/api/public/documents/${documentId}/edit`, {
+  const response = await fetchImpl(buildApiUrl(env.NUDOCS_SERVER_URL, `/api/public/documents/${documentId}/edit`), {
     method: "POST",
     headers: {
       Authorization: `Bearer ${env.NUDOCS_API_KEY}`,

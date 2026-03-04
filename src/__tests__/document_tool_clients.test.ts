@@ -38,7 +38,7 @@ test("queryDocument sends normalized request payload", async () => {
     },
   );
 
-  assert.equal(receivedUrl, "https://nudocs.ai//api/public/documents/doc-123/query");
+  assert.equal(receivedUrl, "https://nudocs.ai/api/public/documents/doc-123/query");
   assert.deepEqual(response, {
     success: true,
     queryType: "list_sections",
@@ -168,7 +168,7 @@ test("editDocument sends normalized request payload", async () => {
     },
   );
 
-  assert.equal(receivedUrl, "https://nudocs.ai//api/public/documents/doc-456/edit");
+  assert.equal(receivedUrl, "https://nudocs.ai/api/public/documents/doc-456/edit");
   assert.deepEqual(response, {
     success: true,
     operationType: "replace_paragraph",

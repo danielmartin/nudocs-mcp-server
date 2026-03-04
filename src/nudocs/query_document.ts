@@ -1,6 +1,7 @@
 import fetch, {type RequestInit} from "node-fetch";
 import {getEnvironment, type ParsedEnvironment} from "../mcp/environment.js";
 import {DocumentQueryRequestSchema, QueryTypeSchema, type DocumentQueryRequest} from "./document_tool_contracts.js";
+import buildApiUrl from "./build_api_url.js";
 import {z} from "zod";
 
 type JsonResponseLike = {
@@ -69,7 +70,7 @@ export async function queryDocumentWithDependencies(
   const fetchImpl = dependencies.fetchImpl ?? fetch;
   const parsedRequest = DocumentQueryRequestSchema.parse(request);
 
-  const response = await fetchImpl(`${env.NUDOCS_SERVER_URL}/api/public/documents/${documentId}/query`, {
+  const response = await fetchImpl(buildApiUrl(env.NUDOCS_SERVER_URL, `/api/public/documents/${documentId}/query`), {
     method: "POST",
     headers: {
       Authorization: `Bearer ${env.NUDOCS_API_KEY}`,
