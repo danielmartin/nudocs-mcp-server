@@ -33,6 +33,7 @@
     "lint:fix": "eslint . --fix",
     "clean": "shx rm -rf dist",
     "typecheck": "tsc --noEmit",
+    "test:unit": "npm run build && NUDOCS_API_KEY=test-key NUDOCS_SERVER_URL=https://nudocs.ai/ node --test dist/__tests__/*.test.js",
     "start": "node -r dotenv/config dist/index.js",
     "dev": "npm run build && npm run start",
     "inspector": "npx @modelcontextprotocol/inspector node dist/index.js"
