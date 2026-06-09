@@ -12,6 +12,58 @@ This MCP server provides the following tools for working with Nudocs documents:
 - **download_document** - Download documents in various formats
 - **upload_file** - Upload files to Nudocs
 - **delete_document** - Delete documents by ID
+- **list_top_level_elements** - List top-level elements with IDs and text previews
+- **find_elements_by_text** - Find element IDs by visible text
+- **replace_paragraph_text** - Replace paragraph text while preserving inline formatting when possible
+- **insert_paragraph_text** - Insert one plain-text paragraph at an anchor
+- **insert_table** - Insert a table from plain-text cells
+- **move_element** - Move one paragraph/table before or after a target paragraph
+- **delete_element** - Delete one paragraph, table, or image by ID
+- **set_paragraph_style** - Set paragraph style (`normal`, headings, bullet/number list)
+- **insert_image** - Insert one image from URL at an anchor
+
+### Recommended Edit Workflow
+
+1. Discover IDs with `list_top_level_elements` or `find_elements_by_text`.
+2. Apply the specific edit tool for the operation you want.
+3. Verify result with `read_document`.
+
+All editing tools use object-only payloads and simple, LLM-friendly inputs.
+
+```json
+{
+  "documentId": "01H...",
+  "text": "Anchor paragraph."
+}
+```
+
+```json
+{
+  "documentId": "01H...",
+  "id": "p-AAAAAAAAAAAAAAAAAAAAAA",
+  "text": "Updated text"
+}
+```
+
+```json
+{
+  "documentId": "01H...",
+  "anchorId": "p-AAAAAAAAAAAAAAAAAAAAAA",
+  "edge": "end",
+  "rows": [
+    ["A1", "B1"],
+    ["A2", "B2"]
+  ]
+}
+```
+
+The first payload above is a complete `find_elements_by_text` call. The second is a
+`replace_paragraph_text` call. The third is an `insert_table` call.
+
+Successful edit responses include `summary` plus machine-readable metadata:
+`affectedElementIds`, `idMap`, and `invalidatedSelectors`.
+If Nudocs returns a conflict (`EDIT_CONFLICT`), the MCP error payload includes structured
+details such as latest version/revision hints.
 
 ### Supported File Formats
 
@@ -177,6 +229,12 @@ npm run build
 
 ```bash
 npm run dev
+```
+
+### Unit Tests
+
+```bash
+npm run test:unit
 ```
 
 ### Testing with MCP Inspector
